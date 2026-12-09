@@ -1,0 +1,358 @@
+[
+  {
+    "action": "grant-dossier",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 0,
+      "expires": 100,
+      "epoch": 1,
+      "scopes": [
+        "desk"
+      ]
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "publish-evidence",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "scope": "desk",
+      "source": "registry-1",
+      "revision": 1,
+      "received": 10,
+      "starts": 0,
+      "expires": 100,
+      "title": "周一上午导师签认",
+      "body": {
+        "kind": "shift",
+        "mentor": "pately",
+        "skill": "bench",
+        "start": 0,
+        "end": 75,
+        "signed": true
+      }
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-evidence",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "scope": "desk",
+      "source": "registry-2",
+      "revision": 1,
+      "received": 10,
+      "starts": 0,
+      "expires": 100,
+      "title": "周一跨组补记工时",
+      "body": {
+        "kind": "shift",
+        "mentor": "julie",
+        "skill": "bench",
+        "start": 50,
+        "end": 100,
+        "signed": true
+      }
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-evidence",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "scope": "desk",
+      "source": "registry-3",
+      "revision": 1,
+      "received": 10,
+      "starts": 0,
+      "expires": 100,
+      "title": "周一设备停工段",
+      "body": {
+        "kind": "correction-gap",
+        "mentor": "pately",
+        "skill": "bench",
+        "start": 60,
+        "end": 75,
+        "signed": true
+      }
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-evidence",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "scope": "desk",
+      "source": "unverified-import",
+      "revision": 1,
+      "received": 10,
+      "starts": 0,
+      "expires": 100,
+      "title": "周一上午导师签认",
+      "body": {
+        "kind": "shift",
+        "mentor": "pately",
+        "skill": "bench",
+        "start": 0,
+        "end": 0,
+        "signed": true
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "calculate-apprentice-credit",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 30,
+      "query": {
+        "skill": "bench",
+        "start": 0,
+        "end": 160,
+        "required_minutes": 65
+      }
+    },
+    "expect": {
+      "conclusion": {
+        "status": "verified",
+        "minutes": 85,
+        "shortfall": 0,
+        "skill": "bench",
+        "intervals": [
+          [
+            0,
+            60
+          ],
+          [
+            75,
+            100
+          ]
+        ],
+        "unsigned_sources": 0
+      }
+    }
+  },
+  {
+    "action": "question-hour-portfolio",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 30,
+      "query": {
+        "skill": "bench",
+        "start": 0,
+        "end": 160,
+        "required_minutes": 65
+      },
+      "thread": "dossier-demonstration"
+    },
+    "expect": {
+      "turn": 1
+    }
+  },
+  {
+    "action": "issue-review-receipt",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 30,
+      "query": {
+        "skill": "bench",
+        "start": 0,
+        "end": 160,
+        "required_minutes": 65
+      },
+      "thread": "dossier-demonstration",
+      "receipt": "desk-note-1",
+      "turn": 1,
+      "channel": "training-office"
+    },
+    "expect": {
+      "state": "pending"
+    }
+  },
+  {
+    "action": "preview-review-receipt",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 30,
+      "query": {
+        "skill": "bench",
+        "start": 0,
+        "end": 160,
+        "required_minutes": 65
+      },
+      "thread": "dossier-demonstration",
+      "receipt": "desk-note-1",
+      "turn": 1,
+      "channel": "training-office"
+    },
+    "expect": {
+      "answer": {
+        "status": "verified",
+        "minutes": 85,
+        "shortfall": 0,
+        "skill": "bench",
+        "intervals": [
+          [
+            0,
+            60
+          ],
+          [
+            75,
+            100
+          ]
+        ],
+        "unsigned_sources": 0
+      }
+    }
+  },
+  {
+    "action": "continue-dossier",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 35,
+      "query": {
+        "skill": "bench",
+        "start": 0,
+        "end": 160,
+        "required_minutes": 65
+      },
+      "thread": "dossier-demonstration",
+      "expected_turn": 1,
+      "changes": {
+        "required_minutes": 80
+      }
+    },
+    "expect": {
+      "turn": 2
+    }
+  },
+  {
+    "action": "publish-evidence",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "scope": "desk",
+      "source": "registry-1",
+      "revision": 2,
+      "received": 40,
+      "starts": 0,
+      "expires": 100,
+      "title": "周一上午导师签认",
+      "body": {
+        "kind": "shift",
+        "mentor": "pately",
+        "skill": "bench",
+        "start": 0,
+        "end": 75,
+        "signed": false
+      }
+    },
+    "expect": {
+      "revision": 2
+    }
+  },
+  {
+    "action": "calculate-apprentice-credit",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 40,
+      "query": {
+        "skill": "bench",
+        "start": 0,
+        "end": 160,
+        "required_minutes": 65
+      }
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "preview-review-receipt",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 40,
+      "query": {
+        "skill": "bench",
+        "start": 0,
+        "end": 160,
+        "required_minutes": 65
+      },
+      "thread": "dossier-demonstration",
+      "receipt": "desk-note-1",
+      "turn": 1,
+      "channel": "training-office"
+    },
+    "error": 410
+  },
+  {
+    "action": "inspect-pending-reviews",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 40,
+      "query": {
+        "skill": "bench",
+        "start": 0,
+        "end": 160,
+        "required_minutes": 65
+      }
+    },
+    "expect": {
+      "recheck": [
+        {
+          "receipt": "desk-note-1",
+          "reason": "citation_stale"
+        }
+      ]
+    }
+  },
+  {
+    "action": "close-access-epoch",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 50,
+      "query": {
+        "skill": "bench",
+        "start": 0,
+        "end": 160,
+        "required_minutes": 65
+      },
+      "epoch": 2
+    },
+    "expect": {
+      "epoch": 2
+    }
+  },
+  {
+    "action": "calculate-apprentice-credit",
+    "data": {
+      "topic": "carpentry-cohort-b",
+      "actor": "dossier-clerk",
+      "at": 50,
+      "query": {
+        "skill": "bench",
+        "start": 0,
+        "end": 160,
+        "required_minutes": 65
+      }
+    },
+    "error": 403
+  }
+]

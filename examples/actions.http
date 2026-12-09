@@ -1,0 +1,23 @@
+@base = http://127.0.0.1:19611
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/grant-dossier
+Content-Type: application/json
+
+{
+  "topic": "carpentry-cohort-b",
+  "actor": "dossier-clerk",
+  "at": 0,
+  "expires": 100,
+  "epoch": 1,
+  "scopes": [
+    "desk"
+  ]
+}

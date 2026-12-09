@@ -1,0 +1,122 @@
+{
+  "request": {
+    "topic": "carpentry-cohort-b",
+    "actor": "dossier-clerk",
+    "at": 30,
+    "query": {
+      "skill": "bench",
+      "start": 0,
+      "end": 160,
+      "required_minutes": 65
+    }
+  },
+  "evidence": [
+    {
+      "topic": "carpentry-cohort-b",
+      "scope": "desk",
+      "source": "registry-1",
+      "revision": 1,
+      "received": 10,
+      "starts": 0,
+      "expires": 100,
+      "title": "周一上午导师签认",
+      "body": {
+        "kind": "shift",
+        "mentor": "pately",
+        "skill": "bench",
+        "start": 0,
+        "end": 75,
+        "signed": true
+      }
+    },
+    {
+      "topic": "carpentry-cohort-b",
+      "scope": "desk",
+      "source": "registry-2",
+      "revision": 1,
+      "received": 10,
+      "starts": 0,
+      "expires": 100,
+      "title": "周一跨组补记工时",
+      "body": {
+        "kind": "shift",
+        "mentor": "julie",
+        "skill": "bench",
+        "start": 50,
+        "end": 100,
+        "signed": true
+      }
+    },
+    {
+      "topic": "carpentry-cohort-b",
+      "scope": "desk",
+      "source": "registry-3",
+      "revision": 1,
+      "received": 10,
+      "starts": 0,
+      "expires": 100,
+      "title": "周一设备停工段",
+      "body": {
+        "kind": "correction-gap",
+        "mentor": "pately",
+        "skill": "bench",
+        "start": 60,
+        "end": 75,
+        "signed": true
+      }
+    }
+  ],
+  "grant": {
+    "topic": "carpentry-cohort-b",
+    "actor": "dossier-clerk",
+    "at": 0,
+    "expires": 100,
+    "epoch": 1,
+    "scopes": [
+      "desk"
+    ]
+  },
+  "amendment": {
+    "topic": "carpentry-cohort-b",
+    "scope": "desk",
+    "source": "registry-1",
+    "revision": 2,
+    "received": 40,
+    "starts": 0,
+    "expires": 100,
+    "title": "周一上午导师签认",
+    "body": {
+      "kind": "shift",
+      "mentor": "pately",
+      "skill": "bench",
+      "start": 0,
+      "end": 75,
+      "signed": false
+    }
+  },
+  "search": "calculate-apprentice-credit",
+  "open": "question-hour-portfolio",
+  "primary": "training-office",
+  "state": "verified",
+  "initial_expect": {
+    "status": "verified",
+    "minutes": 85,
+    "shortfall": 0,
+    "skill": "bench",
+    "intervals": [
+      [
+        0,
+        60
+      ],
+      [
+        75,
+        100
+      ]
+    ],
+    "unsigned_sources": 0
+  },
+  "changed_state": "missing",
+  "changes": {
+    "required_minutes": 80
+  }
+}
